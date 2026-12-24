@@ -43,3 +43,7 @@ next-env.d.ts
 /CLAUDE.md
 /docs/agents/
 /.scratch/
+
+.idea
+*.iml
+.vscode/
