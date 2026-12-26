@@ -1,105 +1,83 @@
-import type { ReactNode } from "react";
+import { HardDrive, Mail, NotebookPen, Sparkles } from "lucide-react";
 
-type Service = {
-  name: string;
-  description: string;
-  tone: string;
-  art: ReactNode;
-};
+import { ConsoleBar } from "@/components/console-bar";
+import { LensCanvas } from "@/components/glass/lens-canvas";
+import { InstanceSummary, InstanceTable } from "@/components/instance-table";
+import { PhotoBackdrop } from "@/components/photo-backdrop";
+import { Badge } from "@/components/ui/badge";
+import { Widget, WidgetEmpty } from "@/components/widget";
+import type { Instance } from "@/lib/instances";
+import { services } from "@/lib/services";
 
-const services: Service[] = [
-  {
-    name: "블로그",
-    description: "글을 쓰고 모아 두는 곳",
-    tone: "bg-[#ffe600] text-[#1a1a19]",
-    art: (
-      <>
-        <path d="M50 20h75l30 30v130H50z" fill="#fff" />
-        <path d="M125 20v30h30z" fill="#1a1a19" />
-        <path d="M68 80h68M68 104h68M68 128h42" stroke="#1a1a19" strokeWidth="8" />
-      </>
-    ),
-  },
-  {
-    name: "NAS",
-    description: "파일을 보관하고 꺼내 보는 곳",
-    tone: "bg-[#1a1a19] text-white dark:bg-[#30302e]",
-    art: (
-      <>
-        <path d="M35 30h130v140H35z" fill="#d8d8d4" />
-        <path d="M48 44h46v112H48zM106 44h46v112h-46z" fill="#fff" />
-        <path d="M60 60h22M118 60h22" stroke="#1a1a19" strokeWidth="6" />
-        <circle cx="71" cy="138" r="6" fill="#1a1a19" />
-        <circle cx="129" cy="138" r="6" fill="#ffe600" />
-      </>
-    ),
-  },
-  {
-    name: "메일",
-    description: "메일을 주고받는 곳",
-    tone: "bg-[#d8d8d4] text-[#1a1a19]",
-    art: (
-      <>
-        <path d="M25 50h150v105H25z" fill="#fff" />
-        <path d="M25 50h150l-75 62z" fill="#1a1a19" />
-        <circle cx="168" cy="52" r="15" fill="#ffe600" />
-      </>
-    ),
-  },
-  {
-    name: "AI",
-    description: "묻고 답을 얻는 곳",
-    tone: "bg-[#f0f0ed] text-[#1a1a19]",
-    art: (
-      <>
-        <path d="M25 30h110v75H65l-22 22v-22H25z" fill="#1a1a19" />
-        <path d="M75 85h100v70h-18v22l-22-22H75z" fill="#ffe600" />
-        <path d="M95 110h60M95 130h36" stroke="#1a1a19" strokeWidth="7" />
-      </>
-    ),
-  },
-];
+const instances: Instance[] = [];
 
 export default function Home() {
   return (
-    <div className="flex flex-1 flex-col">
-      <header className="px-5 pt-10 pb-8 sm:px-10 sm:pt-16 sm:pb-12">
-        <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">
-          wonyoung
-        </h1>
-        <p className="mt-3 text-base opacity-70 sm:text-lg">
-          블로그, 파일, 메일, AI를 한곳에서 씁니다.
-        </p>
-      </header>
-
-      <main className="flex flex-1">
-        <ul className="grid flex-1 grid-cols-1 sm:grid-cols-2 xl:grid-cols-4">
-          {services.map(({ name, description, tone, art }) => (
-            <li
-              key={name}
-              className={`flex min-h-64 flex-col justify-between gap-8 p-5 sm:p-10 ${tone}`}
+    <>
+      <ConsoleBar />
+      <div data-lens-scene className="relative isolate flex-1">
+        <PhotoBackdrop className="fixed" />
+        <LensCanvas />
+        <main className="mx-auto w-full max-w-7xl px-4 pt-6 pb-12 sm:px-6">
+          <h1 className="text-2xl font-semibold tracking-tight">대시보드</h1>
+          <div className="mt-5 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            <Widget
+              title="서비스"
+              action={
+                <span className="text-muted-foreground">{services.length}개</span>
+              }
+              className="md:col-span-2"
             >
-              <div className="flex items-start justify-between gap-4">
-                <div>
-                  <h2 className="text-2xl font-semibold">{name}</h2>
-                  <p className="mt-1">{description}</p>
-                </div>
-                <span className="shrink-0 rounded-full border border-current px-3 py-1 text-sm">
-                  준비 중
-                </span>
-              </div>
-              <svg
-                viewBox="0 0 200 200"
-                fill="none"
-                aria-hidden="true"
-                className="size-36 self-end xl:size-48"
-              >
-                {art}
-              </svg>
-            </li>
-          ))}
-        </ul>
-      </main>
-    </div>
+              <ul className="divide-y">
+                {services.map(({ id, name, description, status, icon: Icon }) => (
+                  <li key={id} className="flex items-center gap-3 px-4 py-3">
+                    <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-foreground/10">
+                      <Icon
+                        aria-hidden="true"
+                        strokeWidth={1.75}
+                        className="size-4.5"
+                      />
+                    </span>
+                    <div className="min-w-0 flex-1 sm:grid sm:grid-cols-[8rem_1fr] sm:items-center">
+                      <p className="font-medium">{name}</p>
+                      <p className="text-muted-foreground">{description}</p>
+                    </div>
+                    <Badge variant="outline">{status}</Badge>
+                  </li>
+                ))}
+              </ul>
+            </Widget>
+            <Widget id="nas" title="NAS 저장 공간">
+              <WidgetEmpty icon={HardDrive} title="연결된 저장소가 없습니다">
+                NAS를 연결하면 남은 용량을 보여 줍니다.
+              </WidgetEmpty>
+            </Widget>
+            <Widget
+              id="instances"
+              title="인스턴스"
+              action={<InstanceSummary instances={instances} />}
+              className="md:col-span-2 md:max-lg:order-last lg:col-span-3"
+            >
+              <InstanceTable instances={instances} />
+            </Widget>
+            <Widget id="blog" title="최근 글">
+              <WidgetEmpty icon={NotebookPen} title="아직 글이 없습니다">
+                블로그가 열리면 새 글이 여기에 모입니다.
+              </WidgetEmpty>
+            </Widget>
+            <Widget id="mail" title="받은 메일">
+              <WidgetEmpty icon={Mail} title="연결된 메일이 없습니다">
+                메일을 연결하면 새 메일을 보여 줍니다.
+              </WidgetEmpty>
+            </Widget>
+            <Widget id="ai" title="최근 AI 대화">
+              <WidgetEmpty icon={Sparkles} title="아직 대화가 없습니다">
+                AI가 열리면 나눈 대화를 이어서 볼 수 있습니다.
+              </WidgetEmpty>
+            </Widget>
+          </div>
+        </main>
+      </div>
+    </>
   );
 }
