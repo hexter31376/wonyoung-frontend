@@ -12,7 +12,7 @@ const plexSansKr = IBM_Plex_Sans_KR({
 });
 
 export const metadata: Metadata = {
-  title: "wonyoung",
+  title: "homelab",
   description: "서버와 블로그, 메일, AI, 파일을 한곳에서 관리하는 개인 콘솔",
 };
 

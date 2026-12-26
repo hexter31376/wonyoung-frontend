@@ -13,7 +13,7 @@ export function ConsoleBar() {
       <LensCanvas followPointer />
       <div className="mx-auto flex h-18 max-w-7xl items-center gap-3 px-4 sm:gap-8 sm:px-6">
         <span translate="no" className="text-xl font-semibold tracking-tight">
-          wonyoung
+          homelab
         </span>
         <ConsoleSearch />
         <ThemeToggle />
